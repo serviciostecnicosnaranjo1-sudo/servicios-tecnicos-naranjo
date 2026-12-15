@@ -406,15 +406,44 @@ a{color:inherit;text-decoration:none}
     return res.json();
   }
 
-  function updateSocialLink(cls, url) {
-    const el = document.querySelector('.social-link--' + cls);
-    if (!el || !url) return;
-    el.href = url;
-    el.style.opacity = '1';
-    el.style.cursor = 'pointer';
-    const small = el.querySelector('small');
-    if (small) small.textContent = '';
-  }
+
+function updateSocialLinks(data) {
+  const container = document.getElementById('social-links');
+  if (!container) return;
+
+  container.innerHTML = '';
+
+  const networks = [
+    { key: 'facebook', active: 'facebook_active', name: 'Facebook' },
+    { key: 'instagram', active: 'instagram_active', name: 'Instagram' },
+    { key: 'tiktok', active: 'tiktok_active', name: 'TikTok' },
+    { key: 'youtube', active: 'youtube_active', name: 'YouTube' }
+  ];
+
+  networks.forEach(network => {
+    const url = String(data[network.key] || '').trim();
+
+    if (data[network.active] !== true || !url) return;
+
+    try {
+      const parsed = new URL(url);
+
+      if (!['https:', 'http:'].includes(parsed.protocol)) return;
+
+      const link = document.createElement('a');
+      link.className = 'social-link social-link--' + network.key;
+      link.href = parsed.href;
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+      link.textContent = network.name;
+
+      container.appendChild(link);
+    } catch (error) {
+      console.warn('Enlace inválido:', network.name);
+    }
+  });
+}
+
 
   // ── Cargar todo desde Supabase ──────────────────────────────
   async function loadContent() {
