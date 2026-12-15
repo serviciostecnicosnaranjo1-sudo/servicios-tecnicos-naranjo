@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://serviciostecnicosnaranjo1-sudo.github.io/servicios-tecnicos-naranjo/sitemap.xml
